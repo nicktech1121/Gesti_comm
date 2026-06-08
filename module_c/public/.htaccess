@@ -1,0 +1,30 @@
+# Module A – Approvisionnement
+# Compatible XAMPP Windows (Apache 2.4)
+
+# Désactiver la liste des répertoires
+Options -Indexes
+
+# Encodage par défaut
+AddDefaultCharset UTF-8
+
+# En-têtes de sécurité (si mod_headers actif)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Cache navigateur pour les assets statiques
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css             "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png            "access plus 1 month"
+    ExpiresByType image/jpeg           "access plus 1 month"
+</IfModule>
+
+# Bloquer l'accès aux fichiers sensibles dans public/
+<FilesMatch "\.(sql|log|env|sh)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

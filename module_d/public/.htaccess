@@ -1,0 +1,12 @@
+Options -MultiViews
+RewriteEngine On
+
+# Redirige tout vers index.php sauf les fichiers et dossiers existants
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Sécurité
+Options -Indexes
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options SAMEORIGIN

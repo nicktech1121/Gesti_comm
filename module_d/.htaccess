@@ -1,0 +1,7 @@
+Options -Indexes
+
+# Bloquer l'accès direct aux dossiers sensibles
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config)/ - [F,L]
+</IfModule>
